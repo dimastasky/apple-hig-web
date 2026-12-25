@@ -190,6 +190,7 @@
       h2, h3, h4 { break-after: avoid }
       * { color: black !important; background: transparent !important }
     }
+    .install { text-decoration: underline; text-underline-offset: .15em }
     .language { font-size: .88rem; font-weight: 600; min-width: 44px; margin-inline-start: auto; border: 1px solid var(--line); border-radius: 2rem }
     @media (max-width: 27rem) {
       header, .modal-head { gap: .35rem }
@@ -247,7 +248,7 @@
       </div>
       <p class="empty" hidden id="nothing"></p>
       <div id="list"><!--CONTENT--></div>
-      <footer>[[footer]]</footer>
+      <footer>[[footer]] <a class="install" href="[[repo]]" target="_blank" rel="noreferrer">[[install]] <span aria-hidden="true">↗</span></a></footer>
     </div>
   </main>
   <dialog aria-labelledby="modal-heading">
@@ -277,7 +278,7 @@
             <textarea id="notes" rows="4" placeholder="[[notesExample]]"></textarea>
           </label>
           <label class="topics"><input type="checkbox" id="topics" checked><span id="included"></span></label>
-          <p id="no-topics" class="hint">[[tip]]</p>
+          <p id="no-topics" class="hint">[[tip]] <a class="install" href="[[repo]]" target="_blank" rel="noreferrer">[[install]] <span aria-hidden="true">↗</span></a></p>
         </div>
         <p id="manual-info" hidden>[[manual]]</p>
         <button type="button" class="plain" id="draft-mode">[[edit]]</button>

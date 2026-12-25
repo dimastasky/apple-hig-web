@@ -49,7 +49,9 @@
     "replace": "Replace “{}” in the prompt.",
     "blank": "Enter a prompt.",
     "copied": "Prompt copied.",
-    "selectCopy": "Text selected. Press ⌘C or Ctrl+C to copy."
+    "selectCopy": "Text selected. Press ⌘C or Ctrl+C to copy.",
+    "install": "Install the skill",
+    "repo": "https://github.com/dimastasky/apple-hig-web#install"
   },
   "ru": {
     "skip": "К содержанию",
@@ -101,6 +103,8 @@
     "replace": "Замените подсказку «{}» в тексте.",
     "blank": "Введите текст промпта.",
     "copied": "Промпт скопирован.",
-    "selectCopy": "Текст выделен. Скопируйте его с помощью ⌘C или Ctrl+C."
+    "selectCopy": "Текст выделен. Скопируйте его с помощью ⌘C или Ctrl+C.",
+    "install": "Установить навык",
+    "repo": "https://github.com/dimastasky/apple-hig-web/blob/main/README.ru.md"
   }
 }

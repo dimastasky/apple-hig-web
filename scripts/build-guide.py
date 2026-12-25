@@ -58,8 +58,9 @@ def reference(folder, ui):
     return entries
 
 
-def link(key, label):
-    return f'<a href="{SITE}{key}" rel="noreferrer" target="_blank">{escape(label)} <span aria-hidden="true">↗</span></a>'
+def link(key, label, name=None):
+    accessible = f' aria-label="{escape(name)}"' if name else ""
+    return f'<a href="{SITE}{key}" rel="noreferrer" target="_blank"{accessible}>{escape(label)} <span aria-hidden="true">↗</span></a>'
 
 
 def count(key):
@@ -74,10 +75,11 @@ def render(template, lang):
         tag = f'h{depth}'
         if key in entries:
             source = pages[key]['title'] if lang == 'ru' else 'Read on Apple Developer'
+            accessible = f"{source} — {names[key]}"
             label = escape(ui['addNamed'].format(names[key]))
             return (
                 f'<article id="{key}"><div><{tag}>{escape(names[key])}</{tag}>'
-                f'{link(key, source)}{entries[key]}</div>'
+                f'{link(key, source, accessible)}{entries[key]}</div>'
                 f'<label title="{escape(ui["add"])}"><input type="checkbox" '
                 f'aria-label="{label}"></label></article>'
             )

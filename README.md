@@ -2,7 +2,7 @@
 
 **A Codex skill for auditing, redesigning and building web interfaces.** Turn [Apple’s Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) into decisions you can test in a browser. Keep the product’s identity and stack.
 
-[Русский](README.ru.md) · [Download the skill](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/apple-hig-web.zip) · [Field guide](docs/HIG.md) · [Browser checklist](skills/apple-hig-web/references/web-checks.md)
+[Русский](README.ru.md) · [Open the prompt builder](https://dimastasky.github.io/apple-hig-web/) · [Download the skill](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/apple-hig-web.zip) · [Field guide](docs/HIG.md) · [Browser checklist](skills/apple-hig-web/references/web-checks.md)
 
 ## Try it
 
@@ -33,20 +33,22 @@ local fixture. Show what changed and what you could not verify.
 | All your projects | `~/.agents/skills/apple-hig-web/SKILL.md` |
 | One repository | `.agents/skills/apple-hig-web/SKILL.md` under the project root |
 
-From a cloned repository on macOS or Linux, these commands install a first copy without replacing an existing one.
+On macOS or Linux, these commands clone the repository and install a first copy without replacing an existing one.
 
 ```sh
-git clone https://github.com/dimastasky/apple-hig-web.git
-cd apple-hig-web
-mkdir -p "$HOME/.agents/skills"
-test -e "$HOME/.agents/skills/apple-hig-web" || cp -R skills/apple-hig-web "$HOME/.agents/skills/"
+git clone https://github.com/dimastasky/apple-hig-web.git &&
+cd apple-hig-web &&
+mkdir -p "$HOME/.agents/skills" &&
+if [ ! -e "$HOME/.agents/skills/apple-hig-web" ]; then
+  cp -R skills/apple-hig-web "$HOME/.agents/skills/"
+fi
 ```
 
 English and Russian references ship together. Ask in your preferred language. The skill keeps UI copy in the product’s own locales unless you request translation. No framework, MCP server or Node installation is required for the guidance.
 
 ## Prompt builder
 
-[Download the standalone HTML](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/guide.html) and open it in your browser. In a checkout, open `docs/index.html` to start directly in the builder. Choose **RU** or **EN** in either view.
+[Open the builder online](https://dimastasky.github.io/apple-hig-web/) or [download the standalone HTML](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/guide.html) and open it in your browser. In a checkout, open `docs/index.html` to start directly in the builder. Choose **RU** or **EN** in either view.
 
 ![The English prompt builder with the full redesign scenario and a checkout constraint](docs/generator.png)
 

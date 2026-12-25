@@ -4,7 +4,7 @@
 
 Справочник по 158 статьям HIG и автономный генератор промптов доступны на английском и русском языках. Дополнительно можно проверить страницы скриптом Playwright.
 
-[English](README.md) · [Скачать навык](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/apple-hig-web.zip) · [Навык](skills/apple-hig-web/references/ru/overview.md) · [Разбор HIG](docs/HIG.ru.md) · [Генератор и справочник](docs/guide.html?lang=ru) · [Проверки в браузере](skills/apple-hig-web/references/ru/web-checks.md)
+[English](README.md) · [Скачать навык](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/apple-hig-web.zip) · [Навык](skills/apple-hig-web/references/ru/overview.md) · [Разбор HIG](docs/HIG.ru.md) · [Генератор и справочник](https://dimastasky.github.io/apple-hig-web/guide.html?lang=ru#generator) · [Проверки в браузере](skills/apple-hig-web/references/ru/web-checks.md)
 
 ![Генератор промптов с выбранным сценарием полного редизайна](docs/generator.ru.png)
 
@@ -33,7 +33,7 @@ $apple-hig-web Проверь оформление заказа на узком 
 
 ## Генератор промптов
 
-Откройте [скачанный файл guide.html](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/guide.html) в браузере. Нажмите **RU**, затем **«Запрос для Codex»**. Для запуска сразу в режиме генератора откройте `docs/index.html`. Сервер и установка зависимостей не требуются.
+Откройте [генератор на русском языке](https://dimastasky.github.io/apple-hig-web/guide.html?lang=ru#generator). Для работы без интернета скачайте [guide.html](https://github.com/dimastasky/apple-hig-web/raw/refs/heads/main/docs/guide.html), откройте файл в браузере, нажмите **RU**, затем **«Запрос для Codex»**. Для запуска сразу в режиме генератора откройте `docs/index.html`. Сервер и установка зависимостей не требуются.
 
 | Режим | Возможности |
 |---|---|
