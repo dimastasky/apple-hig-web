@@ -1,0 +1,16 @@
+{
+  "name": "apple-hig-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "guide": "python3 scripts/check-hig.py && python3 scripts/build-guide.py",
+    "test": "playwright test",
+    "test:skill": "node scripts/test-skill.mjs",
+    "package:skill": "python3 scripts/package-skill.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  },
+  "license": "MIT"
+}

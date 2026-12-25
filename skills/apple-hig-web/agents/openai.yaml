@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple HIG for Web"
+  short_description: "Design, build and audit accessible web interfaces"
+  default_prompt: "Use $apple-hig-web to review the main user flow on mobile and desktop. Explain each issue, its impact and how to verify the fix."

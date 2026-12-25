@@ -1,0 +1,172 @@
+getting-started Введение
+foundations Основы
+patterns Сценарии
+components Компоненты
+inputs Управление
+technologies Технологии
+content Представление содержимого
+layout-and-organization Разметка и структура
+menus-and-actions Меню и команды
+navigation-and-search Навигация и поиск
+presentation Представление экранов
+selection-and-input Выбор и ввод данных
+status Индикаторы состояния
+system-experiences Системные возможности
+design-principles Восемь принципов дизайна
+designing-for-ios iOS и управление одной рукой
+designing-for-ipados iPadOS и изменение размера окна
+designing-for-macos macOS и работа на большом экране
+designing-for-tvos tvOS и управление с расстояния
+designing-for-visionos visionOS и пространственная среда
+designing-for-watchos watchOS и короткие сеансы
+designing-for-games Игровые интерфейсы
+designing-for-iphone-duo iPhone Duo и смена пропорций
+accessibility Доступность
+app-icons Иконка приложения
+branding Фирменный стиль
+color Цвет и контраст
+dark-mode Тёмная тема
+icons Значки интерфейса
+images Изображения
+immersive-experiences Эффект погружения
+inclusion Инклюзивность
+layout Компоновка и отступы
+materials Материалы и прозрачность
+motion Движение и анимация
+privacy Приватность
+right-to-left Письмо справа налево
+sf-symbols Системные символы SF Symbols
+spatial-layout Пространственная композиция
+typography Типографика и масштаб текста
+writing Тексты интерфейса
+charting-data Визуализация данных
+collaboration-and-sharing Совместная работа и общий доступ
+drag-and-drop Перетаскивание
+entering-data Ввод данных в формы
+feedback Обратная связь
+file-management Управление файлами
+going-full-screen Полноэкранный режим
+launching Запуск и прямые ссылки
+live-viewing-apps Прямые трансляции
+loading Загрузка и ожидание
+managing-accounts Учётная запись и вход
+managing-notifications Управление уведомлениями
+modality Модальные окна и диалоги
+multitasking Многозадачность
+offering-help Контекстная помощь
+onboarding Знакомство с продуктом
+playing-audio Аудио
+playing-haptics Тактильная обратная связь
+playing-video Видео
+printing Печать
+ratings-and-reviews Оценки и отзывы
+searching Поиск и результаты
+settings Настройки
+undo-and-redo Отмена и повтор действия
+workouts Тренировки
+action-button Кнопка действия
+apple-pencil-and-scribble Стилус и рукописный ввод
+camera-control Управление камерой
+digital-crown Прокрутка с помощью Digital Crown
+eyes Управление взглядом
+focus-and-selection Фокус и выбор
+game-controls Игровое управление
+gestures Жесты
+gyro-and-accelerometer Гироскоп и акселерометр
+keyboards Физическая клавиатура и сочетания клавиш
+nearby-interactions Взаимодействия на близком расстоянии
+pointing-devices Мышь, трекпад и указатель
+remotes Пульт управления
+airplay Трансляция через AirPlay
+always-on Всегда включённый экран
+app-clips Быстрый доступ через App Clips
+apple-in-app-purchase Встроенные покупки
+apple-pay Оплата через Apple Pay
+augmented-reality Дополненная реальность
+carekit Повседневный уход и CareKit
+carplay Автомобильные интерфейсы и CarPlay
+game-center Игровые достижения и Game Center
+generative-ai Генеративный ИИ
+healthkit Данные о здоровье и HealthKit
+homekit Управление домом и HomeKit
+icloud Синхронизация через iCloud
+id-verifier Проверка удостоверений
+imessage-apps-and-stickers Сообщения и стикеры
+live-photos Анимированные фотографии
+mac-catalyst Адаптация приложений с Mac Catalyst
+machine-learning Машинное обучение
+maps Карты и геопозиция
+nfc Бесконтактное взаимодействие
+photo-editing Редактирование фотографий
+researchkit Участие в исследованиях
+shareplay Синхронный просмотр через SharePlay
+shazamkit Распознавание звука
+sign-in-with-apple Вход с Apple
+siri Голосовые команды
+tap-to-pay-on-iphone Приём оплаты на iPhone
+voiceover Экранный диктор VoiceOver
+wallet Билеты, карты и Wallet
+charts Диаграммы и графики
+image-views Просмотр изображений
+text-views Многострочный текст
+web-views Встроенные веб-страницы
+boxes Группы элементов
+collections Коллекции и сетки
+column-views Навигация по колонкам
+disclosure-controls Раскрытие подробностей
+labels Подписи и метки
+lists-and-tables Списки и таблицы
+lockups Изображения с подписью
+outline-views Иерархические списки
+split-views Разделение экрана на области
+tab-views Вкладки внутри представления
+activity-views Меню общего доступа
+buttons Кнопки и команды
+context-menus Контекстные меню
+dock-menus Меню Dock
+edit-menus Меню редактирования
+home-screen-quick-actions Быстрые команды главного экрана
+menus Структура меню
+ornaments Пространственные панели инструментов
+pop-up-buttons Кнопки выбора варианта
+pull-down-buttons Кнопки со списком команд
+the-menu-bar Строка меню
+toolbars Панели инструментов
+path-controls Путь к текущему объекту
+search-fields Поля поиска
+sidebars Боковые панели
+tab-bars Панель основных разделов
+token-fields Ввод нескольких значений
+action-sheets Список действий
+alerts Предупреждения и подтверждения
+page-controls Индикаторы страниц
+panels Вспомогательные панели
+popovers Всплывающие панели
+scroll-views Области прокрутки
+sheets Модальные панели
+windows Окна
+color-wells Выбор цвета
+combo-boxes Комбинированные поля
+digit-entry-views Ввод цифрового кода
+image-wells Выбор изображения
+pickers Выбор значения из списка
+segmented-controls Сегментированные переключатели
+sliders Ползунки
+steppers Пошаговое изменение числа
+text-fields Текстовые поля формы
+toggles Переключатели состояния
+virtual-keyboards Экранная клавиатура
+activity-rings Кольца активности
+gauges Шкалы
+progress-indicators Индикаторы выполнения
+rating-indicators Отображение рейтинга
+app-shortcuts Команды приложения
+complications Информеры на циферблате
+controls Системные элементы управления
+live-activities Отслеживание событий в реальном времени
+notifications Уведомления
+snippets Короткие сводки
+status-bars Строка состояния
+top-shelf Подборки на главном экране
+watch-faces Циферблаты
+widgets Виджеты

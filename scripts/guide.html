@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[[title]]</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #fff;
+      --ink: #1c2028;
+      --body: #424a56;
+      --muted: #596372;
+      --line: #e0e4eb;
+      --button: #005fcf;
+      --paper-on-blue: white;
+      --tint: #e9f2ff;
+      --soft: #f3f5f8;
+      --focus: #0071eb;
+      --side: clamp(1.05rem, 5vw, 4.5rem);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #131518; --ink: #f6f7fa; --body: #d3d8e1; --muted: #afbac8;
+        --button: #8bc0ff; --paper-on-blue: #0e2340; --soft: #20242b;
+        --tint: #203756; --line: #353b44; --focus: #9dcaff;
+      }
+    }
+    * { box-sizing: border-box }
+    body, h1, h2, h3, h4, p { margin: 0 }
+    body {
+      font: 1rem/1.53 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink); background: var(--paper); overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+    }
+    body:has(dialog[open]) { overflow: hidden }
+    a { color: var(--button); text-decoration: none }
+    a:hover { text-decoration: underline; text-underline-offset: .25em }
+    button, summary, label:has(input[type=checkbox]), input[type=checkbox] { cursor: pointer }
+    button, input, textarea, select {
+      font: inherit; color: inherit; letter-spacing: inherit; min-width: 0; accent-color: var(--button);
+    }
+    button {
+      background: transparent; padding: 0; border: 0; min-height: 2.75rem;
+      display: inline-flex; gap: .7rem; align-items: center; justify-content: center;
+      border-radius: .75rem; text-align: left;
+    }
+    [hidden] { display: none !important }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+    .skip { position: absolute; z-index: 3; background: var(--paper); padding: 1rem; left: 1rem; top: -20rem }
+    .skip:focus { top: 1rem }
+    .bar { position: sticky; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 2 }
+    .wrap { max-width: 78rem; width: 100%; margin-inline: auto; padding-inline: var(--side) }
+    header, .actions, .status, .brand, .search { display: flex; align-items: center; gap: .85rem }
+    header { min-height: 4.75rem; justify-content: space-between; padding-block: .8rem }
+    .brand { color: var(--ink); font-size: 1.15rem; font-weight: 650; letter-spacing: -.035em; gap: .55rem }
+    .brand svg { color: var(--button); width: 1.95rem; flex-shrink: 0 }
+    .cta { padding: .65rem 1.1rem; border-radius: 2rem; background: var(--button); color: var(--paper-on-blue); line-height: 1.25; font-weight: 560 }
+    .cta:hover { filter: brightness(.92) }
+    .cta span { padding-left: .75rem; border-left: 1px solid currentColor; font-variant-numeric: tabular-nums }
+    main.wrap { display: grid; grid-template-columns: 14.5rem minmax(0,1fr); gap: clamp(2.4rem, 6vw, 6.5rem); padding-block: 3.75rem }
+    aside { align-self: start; position: sticky; top: 7.25rem; max-height: calc(100dvh - 9rem); overflow-y: auto; margin: -.35rem; padding: .35rem }
+    .side-label { margin: 0 0 .65rem .8rem; font-size: .88rem; font-weight: 550; color: var(--muted) }
+    nav { display: grid; gap: .25rem }
+    nav button { justify-content: space-between; padding: .6rem .8rem; line-height: 1.28 }
+    nav button span { color: var(--muted); font-variant-numeric: tabular-nums; font-size: .875rem }
+    nav button:hover, .plain:hover { background: var(--soft) }
+    nav button[aria-pressed=true] { color: var(--button); background: var(--tint); font-weight: 600 }
+    nav button[aria-pressed=true] span { color: inherit }
+    .source { margin-top: 1.75rem; border-top: 1px solid var(--line); padding: 1rem .75rem; color: var(--muted); font-size: .9rem }
+    .source a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem }
+    .source p { margin-top: .5rem; font-size: .84rem; line-height: 1.5 }
+    h1 { font-size: clamp(2.3rem, 4.4vw, 3.6rem); font-weight: 650; line-height: 1.08; letter-spacing: -.054em }
+    .lead { max-width: 40rem; margin-block: 1.05rem 1.8rem; color: var(--body); font-size: 1.125rem; line-height: 1.5; letter-spacing: -.016em }
+    .search { position: relative; border-radius: 1rem; background: var(--soft); color: var(--muted) }
+    .search svg { position: absolute; left: 1rem; pointer-events: none; width: 1.45rem }
+    .search input { width: 100%; padding: .9rem 1rem .9rem 3.2rem; color: var(--ink); border: 0; background: transparent; border-radius: inherit; font-size: 1.05rem }
+    .search input::placeholder { color: var(--muted) }
+    .status { justify-content: space-between; min-height: 3.5rem; color: var(--muted); font-size: .94rem; flex-wrap: wrap }
+    .status button, .plain { color: var(--button); padding-inline: .5rem }
+    .empty { margin-top: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); color: var(--body) }
+    h2 { font-size: 1.8rem; font-weight: 640; letter-spacing: -.04em; line-height: 1.25; margin: 1rem 0 .5rem }
+    h2 a, section > h3 a { color: inherit }
+    h2 a span, section > h3 a span { font-size: .72em; color: var(--muted); vertical-align: .12em }
+    #list > section + section { margin-top: 3.15rem }
+    section > h3 { font-size: 1.35rem; letter-spacing: -.025em; color: var(--body); margin: 2rem 0 .8rem }
+    main, section, article, #guide-content, :focus-visible { scroll-margin-top: 6rem }
+    .mobile-filter { display: none }
+    article { display: flex; justify-content: space-between; gap: 1rem; padding: 1.45rem 0 1.6rem; border-bottom: 1px solid var(--line) }
+    article h3, article h4 { margin: 0; font-size: 1.25rem; font-weight: 610; line-height: 1.32; letter-spacing: -.027em }
+    article a { display: inline-block; margin: .28rem 0 .75rem; font-size: .94rem; line-height: 1.6 }
+    article p, article li { color: var(--body); line-height: 1.57; letter-spacing: -.005em }
+    article label { flex-shrink: 0; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; margin: -.5rem 0 0 }
+    input[type=checkbox] { width: 1.4rem; height: 1.4rem; margin: 0 }
+    article:has(input:checked) :is(h3, h4) { color: var(--button) }
+    summary { width: fit-content; color: var(--button); margin-top: .4rem; line-height: 1.5; padding-block: .65rem }
+    ol { padding-left: 1.25rem; margin: .5rem 0 0 }
+    li { padding-left: .25rem; margin-bottom: .6rem }
+    li b { display: block; color: var(--ink) }
+    dialog {
+      border: 1px solid var(--line); border-radius: 1.65rem; width: min(64rem, 100% - 1.4rem);
+      padding: 0; max-height: calc(100dvh - 1.5rem); max-width: none;
+      color: var(--ink); background: var(--paper); box-shadow: 0 1.6rem 5rem #0002;
+    }
+    dialog::backdrop { background: #0b152d70 }
+    dialog h2 { margin: 0; font-size: 1.5rem }
+    dialog p { color: var(--body) }
+    dialog label { display: block; font-size: .97rem; font-weight: 540; margin-top: 1rem }
+    dialog :is(textarea, select, input[type=text]) {
+      padding: .7rem; border-radius: .75rem; border: 1px solid var(--muted); background: var(--paper);
+      width: 100%; margin-top: .35rem; font-size: 1rem; font-weight: 400;
+    }
+    textarea { resize: vertical; line-height: 1.45 }
+    dialog[open] { display: flex; flex-direction: column; --gap: clamp(1rem, 3vw, 1.75rem) }
+    .modal-head, .actions { display: flex; align-items: center; padding: .85rem var(--gap); justify-content: space-between; gap: .75rem }
+    .modal-head { border-bottom: 1px solid var(--line) }
+    #close { width: 44px; height: 44px; flex: none; border-radius: 50%; background: var(--soft); color: var(--body) }
+    .composer { padding: var(--gap); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--gap); overflow-y: auto; overscroll-behavior: contain }
+    .composer :focus-visible { scroll-margin-block: .6rem }
+    .modes { display: flex; flex-wrap: wrap; gap: .18rem; padding: .2rem; background: var(--soft); border-radius: .95rem }
+    .modes button { flex: 1 1 auto; font-size: .9rem; font-weight: 520; min-height: 44px; padding: .35rem .52rem; justify-content: center; color: var(--body) }
+    .modes button[aria-pressed=true] { color: var(--button); background: var(--paper); box-shadow: 0 1px 5px #0001; font-weight: 650 }
+    .hint { margin-top: .55rem; color: var(--muted); line-height: 1.4; font-size: .9rem }
+    .topics { display: flex; align-items: center; gap: .6rem; margin-top: .5rem; min-height: 44px; cursor: pointer }
+    .topics input { flex: none }
+    .result { display: flex; flex-direction: column; min-width: 0 }
+    .result label { margin: 0; font-size: 1.06rem }
+    #prompt { flex: 1; min-height: 17rem; margin-top: .8rem; line-height: 1.55; padding: 1rem 1.1rem; resize: none; border-color: var(--focus) }
+    #prompt[readonly] { background: var(--soft); border-color: var(--line); color: var(--ink) }
+    #draft-mode { margin: 1rem 0 0; width: 100%; background: var(--tint) }
+    #manual-info { margin-block: 1.5rem }
+    .actions { border-top: 1px solid var(--line); flex-wrap: wrap; font-size: .95rem }
+    #copy { margin-left: auto; justify-content: center; gap: .5rem }
+    #copy-state { flex: 1 1 12rem; font-size: .9rem; color: var(--muted) }
+    @media (max-width: 49rem) {
+      .composer { grid-template-columns: minmax(0, 1fr) }
+      .modal-head, .actions { padding-block: .65rem }
+      dialog h2 { font-size: 1.25rem }
+      .actions { gap: .45rem }
+      #copy { flex: 1 0 auto; max-width: 100% }
+      #copy-state:empty { display: none }
+      #prompt { min-height: 14rem; font-size: 1rem }
+      #notes { height: 5rem }
+    }
+    @media (max-height: 30rem) {
+      dialog[open] { display: block }
+      .composer { overflow: visible }
+    }
+    footer { padding-block: 2.25rem .25rem; color: var(--muted); font-size: .9rem }
+    @media (max-width: 52rem) {
+      main.wrap { display: flex; flex-direction: column; padding-block: 1.8rem; gap: 2.25rem }
+      aside { display: contents }
+      .side-label, nav { display: none }
+      .mobile-filter { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; color: var(--body) }
+      .mobile-filter select { flex: 1 1 11rem; max-width: 100%; padding: .5rem .75rem; min-height: 44px; border: 1px solid var(--muted); border-radius: .75rem; background: var(--paper); color: var(--ink) }
+      .source { order: 2; padding: 1rem 0; margin: 0 }
+      article { gap: .55rem }
+      article label { margin-right: -.2rem }
+      .lead { font-size: 1.04rem; margin-bottom: 1.4rem }
+      .brand { font-size: 1rem; gap: .4rem }
+      .brand svg { width: 1.65rem }
+      header { gap: .6rem; padding-block: .55rem; min-height: 4rem; flex-wrap: wrap }
+      header .cta { font-size: .92rem; padding-inline: .86rem; gap: .5rem }
+      .search input { font-size: 1rem }
+    }
+    @media (max-width: 25.5rem) {
+      .brand svg { display: none }
+      .brand { font-size: .94rem }
+      .cta span { padding-left: .4rem }
+      header .cta { padding-inline: .66rem; font-size: .88rem }
+      h1 { font-size: 2.1rem }
+      article { display: grid; grid-template-columns: minmax(0,1fr) 2.75rem }
+      article > div { display: contents }
+      article h3, article h4 { grid-column: 1; align-self: center }
+      article label { grid-column: 2; grid-row: 1; margin: 0 }
+      article :is(a, p, details) { grid-column: 1 / -1; margin: 0 }
+    }
+    @media (max-height: 34rem), (max-width: 20rem) {
+      .bar { position: static }
+      aside { position: static; max-height: none }
+    }
+    @media (forced-colors: active) {
+      button { border: 1px solid ButtonText }
+      nav button[aria-pressed=true] { border: 3px solid Highlight }
+    }
+    @media print {
+      .bar, aside, .search, .status, article label, .skip { display: none }
+      main.wrap { display: block; padding: 0 }
+      article { display: block; break-inside: avoid }
+      h2, h3, h4 { break-after: avoid }
+      * { color: black !important; background: transparent !important }
+    }
+    .language { font-size: .88rem; font-weight: 600; min-width: 44px; margin-inline-start: auto; border: 1px solid var(--line); border-radius: 2rem }
+    @media (max-width: 27rem) {
+      header, .modal-head { gap: .35rem }
+      .modal-head { padding-inline: .8rem }
+      .modal-head h2 { font-size: 1.07rem }
+      header .cta { padding-inline: .52rem }
+      .brand { font-size: .87rem }
+    }
+    @media (max-width: 23rem) {
+      .brand span { display: none }
+      .brand svg { display: block }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+  <a class="skip" href="#guide-content">[[skip]]</a>
+  <div class="bar">
+    <header class="wrap">
+      <a href="#top" class="brand" aria-label="[[brand]]">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M2 10 16 3l14 7-14 7zM2 16.5l14 7 14-7M2 23l14 7 14-7"/>
+        </svg><span>[[brand]]</span>
+      </a>
+      <button type="button" class="plain language" aria-label="[[switch]]" title="[[switch]]">[[language]]</button>
+      <button type="button" class="cta" id="compose" aria-haspopup="dialog">[[compose]]<span id="count" hidden>0</span></button>
+    </header>
+  </div>
+  <main class="wrap" id="top">
+    <aside aria-label="[[sections]]">
+      <p class="side-label">[[sidebar]]</p>
+      <nav aria-label="[[filters]]">
+        <button type="button" data-key="all" aria-pressed="true">[[all]]<span><!--COUNT--></span></button>
+        <!--FILTERS-->
+        <button type="button" data-key="saved" aria-pressed="false">[[saved]]<span>0</span></button>
+      </nav>
+      <div class="source">
+        <a href="https://developer.apple.com/design/human-interface-guidelines/" target="_blank" rel="noreferrer">[[source]] <span aria-hidden="true">↗</span></a>
+        <p>[[date]]</p>
+      </div>
+    </aside>
+    <div id="guide-content" tabindex="-1">
+      <h1>Apple [[brand]]</h1>
+      <p class="lead">[[lead]]</p>
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+        </svg>
+        <input type="search" aria-label="[[search]]" placeholder="[[search]]" autocomplete="off">
+      </label>
+      <label class="mobile-filter">[[section]]<select id="mobile-section"></select></label>
+      <div class="status">
+        <span role="status" id="total">[[matches]]<!--COUNT--></span>
+        <button type="button" id="reset" hidden>[[reset]]</button>
+      </div>
+      <p class="empty" hidden id="nothing"></p>
+      <div id="list"><!--CONTENT--></div>
+      <footer>[[footer]]</footer>
+    </div>
+  </main>
+  <dialog aria-labelledby="modal-heading">
+    <div class="modal-head">
+      <h2 id="modal-heading">[[compose]]</h2>
+      <button type="button" class="plain language" aria-label="[[switch]]" title="[[switch]]">[[language]]</button>
+      <button type="button" class="plain" id="close" aria-label="[[close]]">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4"/></svg>
+      </button>
+    </div>
+    <div class="composer">
+      <div>
+        <div class="modes" role="group" aria-label="[[type]]">
+          <button type="button" data-mode="detailed" aria-pressed="true">[[detailed]]</button>
+          <button type="button" data-mode="short" aria-pressed="false">[[short]]</button>
+          <button type="button" data-mode="custom" aria-pressed="false">[[custom]]</button>
+        </div>
+        <label><span id="scenario-label">[[scenario]]</span>
+          <select id="scenario" aria-describedby="hint"></select>
+        </label>
+        <p id="hint" class="hint"></p>
+        <div id="fields">
+          <label id="target-field"><span></span>
+            <input id="task" type="text">
+          </label>
+          <label>[[notes]]
+            <textarea id="notes" rows="4" placeholder="[[notesExample]]"></textarea>
+          </label>
+          <label class="topics"><input type="checkbox" id="topics" checked><span id="included"></span></label>
+          <p id="no-topics" class="hint">[[tip]]</p>
+        </div>
+        <p id="manual-info" hidden>[[manual]]</p>
+        <button type="button" class="plain" id="draft-mode">[[edit]]</button>
+      </div>
+      <div class="result">
+        <label for="prompt">[[ready]]</label>
+        <textarea id="prompt" rows="10" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <p role="status" id="copy-state"></p>
+      <button type="button" class="cta" id="copy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></svg>[[copy]]
+      </button>
+    </div>
+  </dialog>
+  </div>
+  <!--TRANSLATION-->
+  <!--BEHAVIOR-->
+</body>
+</html>
