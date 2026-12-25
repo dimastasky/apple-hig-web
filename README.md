@@ -1,4 +1,4 @@
-# Apple HIG for Web
+# Apple HIG for Web Skill
 
 **A Codex skill for auditing, redesigning and building web interfaces.** Turn [Apple’s Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) into decisions you can test in a browser. Keep the product’s identity and stack.
 
